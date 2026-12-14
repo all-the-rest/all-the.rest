@@ -1,20 +1,18 @@
-# AGENTS.md
+# all-the.rest
 
-## Nur Regeln, keine Entscheidungen
+- Hier nur projektweite Regeln. Entscheidungen, Begründungen, Messwerte und Historie in `docs/`, `features/` oder Projektdoku; offene Punkte in `Agents.todo.md`, Erledigtes in die Git-Historie.
+- Verzeichnisregeln in die dortige `AGENTS.md` (beim Lesen einer Datei geladen).
+- Pläne unter `docs/plans/` beginnen mit `**Status:** Plan | In Arbeit | Done | Empfehlung, nicht implementiert`.
 
-Diese Datei enthält ausschließlich Regeln — Anweisungen, die für jede Arbeit in diesem
-Repo gelten. Dauerhafte Entscheidungen, Begründungen, Messwerte und Historie gehören
-nicht hierher, sondern in `docs/`/`features/` bzw. die Projekt-Doku; offene Punkte nach
-`Agents.todo.md`; Erledigtes in die Git-Historie.
+## Entwicklung
 
-## Gates
+- Projektlinks nur in `projects` in `src/pages/index.astro` pflegen (`title`, `description`, `href`, `badge`).
+- Astro 7, Tailwind 4 und daisyUI 5: Theme in `src/styles/global.css`.
+- Node laut `.nvmrc`, pnpm laut `packageManager`. `pnpm install`, `pnpm dev`, `pnpm build` (Astro-Check + Build nach `dist/`), `pnpm preview`. Keine separate Testsuite.
+- Vor jedem Commit und in CI: `ratchet check` (Preset `agent-rules`).
 
-Regeln dieser Ebene. Was nur ein Verzeichnis betrifft, gehört in die
-`AGENTS.md` **dieses** Verzeichnisses — sie wird geladen, wenn eine Datei
-daraus gelesen wird.
+## Veröffentlichung
 
-Ein Plan in `docs/plans/` beginnt mit `**Status:** Plan | In Arbeit | Done |
-Empfehlung, nicht implementiert`.
-
-Die kanonischen Agent-Regeln laufen über `ratchet` (Preset `agent-rules`):
-`ratchet check` vor jedem Commit und in der CI.
+- Für GitHub Pages die Trigger in `.github/workflows/deploy.yml` beachten.
+- Manuelles VPS-Deployment nur auf Auftrag: `pnpm run deploy` baut und synchronisiert über `sync.sh`.
+- GNU-rsync verwenden (`RSYNC_BIN`), nicht macOS-openrsync oder scp. Ziel, Lösch- und Rechteoptionen in `sync.sh` prüfen: `--delete` entfernt auch veraltete Assets.
